@@ -1,98 +1,113 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import {
+  Alert,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function LandingPage() {
+  const { width, height } = useWindowDimensions();
+  const titleSize = width < 360 ? 24 : width < 400 ? 28 : 34;
 
-export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <View style={styles.logoRow}>
+        <View style={styles.logoIcon}>
+          <Text style={styles.logoEmoji}>🍽️</Text>
+        </View>
+        <Text style={[styles.titulo, { fontSize: titleSize }]}>
+          Sabore<Text style={styles.tituloDest}>App</Text>
+        </Text>
+      </View>
+
+      <Image
+        source={{ uri: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80' }}
+        style={[styles.heroImage, { width: width * 0.88, height: height * 0.27 }]}
+        resizeMode="cover"
+      />
+
+      <Text style={[styles.slogan, { fontSize: width < 400 ? 18 : 21 }]}>
+        Descubre los mejores{' '}
+        <Text style={styles.sloganDest}>sabores</Text>
+        {' '}cerca de ti
+      </Text>
+
+      <Text style={styles.descripcion}>
+        Explora restaurantes, menús y opiniones reales en tu ciudad.
+        Encuentra tu próxima comida favorita en segundos.
+      </Text>
+
+      <View style={styles.tagsRow}>
+        {['🍕 Rápida', '🍜 Típica', '☕ Cafés'].map((tag) => (
+          <View key={tag} style={styles.tag}>
+            <Text style={styles.tagText}>{tag}</Text>
+          </View>
+        ))}
+      </View>
+
+      <TouchableOpacity
+        style={[styles.boton, { width: width * 0.82 }]}
+        onPress={() => Alert.alert('¡Bienvenido!', 'Explora los mejores restaurantes cerca de ti.')}
+        activeOpacity={0.85}
+      >
+        <Text style={styles.botonTexto}>Comenzar</Text>
+      </TouchableOpacity>
+
+      <Text style={styles.linkSecundario}>¿Ya tienes cuenta? Inicia sesión</Text>
+
+    </ScrollView>
   );
 }
 
+const NARANJA       = '#E8471D';
+const NARANJA_CLARO = '#FFE8D6';
+const CAFE_OSCURO   = '#2D1B0E';
+const CREMA         = '#FFF8F0';
+
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flexGrow: 1,
     alignItems: 'center',
-    gap: 8,
+    backgroundColor: CREMA,
+    paddingTop: 60,
+    paddingBottom: 40,
+    paddingHorizontal: 20,
+    gap: 20,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  logoRow:        { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  logoIcon: {
+    width: 46, height: 46,
+    backgroundColor: NARANJA,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  logoEmoji:       { fontSize: 24 },
+  titulo:          { fontWeight: '900', color: CAFE_OSCURO, letterSpacing: -0.5 },
+  tituloDest:      { color: NARANJA },
+  heroImage:       { borderRadius: 20 },
+  slogan:          { fontWeight: '700', color: CAFE_OSCURO, textAlign: 'center', lineHeight: 30 },
+  sloganDest:      { color: NARANJA },
+  descripcion:     { textAlign: 'center', fontSize: 14, color: '#7A5C44', lineHeight: 22, paddingHorizontal: 8 },
+  tagsRow:         { flexDirection: 'row', gap: 8, flexWrap: 'wrap', justifyContent: 'center' },
+  tag:             { backgroundColor: NARANJA_CLARO, borderRadius: 20, paddingVertical: 6, paddingHorizontal: 14 },
+  tagText:         { fontSize: 12, fontWeight: '700', color: '#C03A14' },
+  boton: {
+    backgroundColor: NARANJA,
+    paddingVertical: 16,
+    borderRadius: 16,
+    alignItems: 'center',
+    shadowColor: NARANJA,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.4,
+    shadowRadius: 12,
+    elevation: 6,
   },
+  botonTexto:      { color: '#fff', fontSize: 15, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
+  linkSecundario:  { fontSize: 13, color: '#B07A5A', textDecorationLine: 'underline' },
 });
